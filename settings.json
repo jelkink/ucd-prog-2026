@@ -1,0 +1,9 @@
+{
+    "log_file": "simulation.log",
+    "stats_file": "simulation_stats.csv",
+    "num_agents": 500,
+    "media": [0.6],
+    "num_steps": 500,
+    "max_neighbours": 20,
+    "num_neighbour_interactions": 35
+}

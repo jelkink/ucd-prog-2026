@@ -1,0 +1,66 @@
+---
+title: "Summary of simulation results"
+author: "Jos Dornschneider-Elkink"
+output: html_document
+---
+
+```{r}
+library(rio)
+library(dplyr)
+library(ggplot2)
+
+res <- import("simulation_stats.csv")
+log <- readLines("simulation.log")
+```
+
+# Simulation report
+
+<pre>
+```{r results="asis", }
+cat(paste0(log, collapse = "\n"))
+```
+</pre>
+
+# Distribution of opinion
+
+```{r}
+res |>
+  ggplot(aes(x = time, y = `mean x`)) +
+  geom_smooth() +
+  lims(y = c(-1,1)) +
+  theme_minimal()
+```
+
+```{r}
+res |>
+  ggplot(aes(x = time, y = `sd x`)) +
+  geom_smooth() +
+  theme_minimal()
+```
+
+# Level of consensus
+
+```{r}
+res |>
+  ggplot(aes(x = time, y = consensus)) +
+  geom_smooth() +
+  lims(y = c(0,1)) +
+  theme_minimal()
+```
+
+# Amount of change
+
+```{r}
+res |>
+  ggplot(aes(x = time, y = `mean change`)) +
+  geom_smooth() +
+  theme_minimal()
+```
+
+
+```{r}
+res |>
+  ggplot(aes(x = time, y = `mean abs change`)) +
+  geom_smooth() +
+  theme_minimal()
+```
